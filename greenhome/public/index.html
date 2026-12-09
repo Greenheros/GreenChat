@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GreenHome">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <title>GreenHome</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <nav class="rail" id="rail">
+    <button class="rail-logo" id="btnFullscreen" title="Plein écran" aria-label="Plein écran"><img src="/icon.svg" alt=""></button>
+    <div class="rail-nav">
+      <button class="rail-btn" data-view="home"><i data-icon="home"></i><span>Accueil</span></button>
+      <button class="rail-btn" data-view="house"><i data-icon="bulb"></i><span>Maison</span></button>
+      <button class="rail-btn" data-view="agenda"><i data-icon="calendar"></i><span>Agenda</span></button>
+      <button class="rail-btn" data-view="news"><i data-icon="news"></i><span>Actus</span></button>
+      <button class="rail-btn" data-view="settings"><i data-icon="gear"></i><span>Réglages</span></button>
+    </div>
+    <div class="rail-bottom">
+      <button class="rail-btn" id="btnSaver"><i data-icon="image"></i><span>Veille</span></button>
+      <div class="rail-clock" id="railClock">--:--</div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ======================= ACCUEIL ======================= -->
+    <section class="view" id="view-home">
+      <div class="dash">
+        <div class="card hero">
+          <div class="hero-greet" id="heroGreet">Bonjour</div>
+          <div class="hero-time" id="heroTime">--:--</div>
+          <div class="hero-date" id="heroDate"></div>
+        </div>
+        <div class="card weather" id="weatherCard">
+          <div class="muted">Météo…</div>
+        </div>
+        <div class="card agenda-mini">
+          <div class="card-head"><h3>Agenda</h3><button class="link" data-goto="agenda">Tout voir</button></div>
+          <div id="homeEvents" class="mini-events"><div class="muted">Chargement…</div></div>
+        </div>
+        <div class="card house-mini">
+          <div class="card-head"><h3>Maison</h3><span class="badge demo" id="homeDemoBadge" hidden>démo</span><button class="link" data-goto="house">Tout voir</button></div>
+          <div id="homeScenes" class="scenes"></div>
+          <div id="homeTiles" class="tiles tiles-sm"></div>
+        </div>
+        <div class="card news-mini">
+          <div class="card-head"><h3>À la une</h3><button class="link" data-goto="news">Tout voir</button></div>
+          <div id="homeNews" class="mini-news"><div class="muted">Chargement…</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= MAISON ======================= -->
+    <section class="view" id="view-house">
+      <header class="view-head">
+        <h1>Maison <span class="badge demo" id="houseDemoBadge" hidden>mode démo</span></h1>
+        <div class="search"><i data-icon="search"></i><input id="houseSearch" type="search" placeholder="Rechercher un appareil"></div>
+      </header>
+      <div class="chips" id="houseAreas"></div>
+      <div class="chips chips-sm" id="houseTypes"></div>
+      <div id="houseError" class="error-box" hidden></div>
+      <div id="houseGroups"></div>
+    </section>
+
+    <!-- ======================= AGENDA ======================= -->
+    <section class="view" id="view-agenda">
+      <header class="view-head cal-head">
+        <div class="cal-nav">
+          <button class="btn icon" id="calPrev" aria-label="Précédent"><i data-icon="left"></i></button>
+          <button class="btn" id="calToday">Aujourd'hui</button>
+          <button class="btn icon" id="calNext" aria-label="Suivant"><i data-icon="right"></i></button>
+          <h1 id="calTitle"></h1>
+          <span class="badge demo" id="calDemoBadge" hidden>démo</span>
+        </div>
+        <div class="cal-actions">
+          <div class="seg" id="calModes">
+            <button data-mode="day">Jour</button><button data-mode="week">Semaine</button><button data-mode="month">Mois</button>
+          </div>
+          <button class="btn primary" id="calAdd"><i data-icon="plus"></i> Nouveau</button>
+        </div>
+      </header>
+      <div class="chips chips-sm" id="calList"></div>
+      <div id="calError" class="error-box" hidden></div>
+      <div class="cal-body" id="calBody"></div>
+    </section>
+
+    <!-- ======================= ACTUS ======================= -->
+    <section class="view" id="view-news">
+      <header class="view-head">
+        <h1>Actualités</h1>
+        <div class="row gap">
+          <span class="muted small" id="newsUpdated"></span>
+          <button class="btn icon" id="newsRefresh" aria-label="Actualiser"><i data-icon="refresh"></i></button>
+        </div>
+      </header>
+      <div class="chips" id="newsCats">
+        <button class="chip active" data-cat="all">Tout</button>
+        <button class="chip" data-cat="it"><b class="dot it"></b>IT &amp; Tech</button>
+        <button class="chip" data-cat="ia"><b class="dot ia"></b>IA</button>
+        <button class="chip" data-cat="cyber"><b class="dot cyber"></b>Cyber</button>
+      </div>
+      <div id="newsError" class="error-box" hidden></div>
+      <div id="newsGrid" class="news-grid"></div>
+    </section>
+
+    <!-- ======================= RÉGLAGES ======================= -->
+    <section class="view" id="view-settings">
+      <header class="view-head"><h1>Réglages</h1></header>
+      <div class="settings">
+
+        <div class="card set-card">
+          <h3><i data-icon="bulb"></i> Domotique — Home Assistant</h3>
+          <p class="muted small">Adresse de ton Home Assistant et un <b>jeton d'accès longue durée</b> (Profil → Sécurité → Jetons d'accès longue durée). Le jeton reste sur le PC, la tablette ne le voit jamais.</p>
+          <label>Adresse<input id="haUrl" placeholder="http://homeassistant.local:8123"></label>
+          <label>Jeton d'accès<input id="haToken" type="password" placeholder="Laisser vide pour garder le jeton actuel" autocomplete="off"></label>
+          <div class="row gap wrap">
+            <button class="btn primary" id="haSave">Enregistrer</button>
+            <button class="btn" id="haTest">Tester la connexion</button>
+            <button class="btn danger ghost" id="haClear">Repasser en démo</button>
+            <span class="status" id="haStatus"></span>
+          </div>
+        </div>
+
+        <div class="card set-card">
+          <h3><i data-icon="calendar"></i> Compte Google — Agenda &amp; Photos</h3>
+          <p class="muted small">Crée un identifiant OAuth de type <b>« Application de bureau »</b> dans Google Cloud Console (API Google Calendar et Google Photos Picker activées), puis colle-le ici. La connexion se fait <b>une seule fois depuis le PC</b> (Google n'autorise le retour que vers <code>localhost</code>). Le guide pas à pas est dans le README.</p>
+          <label>ID client<input id="gClientId" placeholder="xxxxxxxx.apps.googleusercontent.com"></label>
+          <label>Code secret du client<input id="gSecret" type="password" placeholder="Laisser vide pour garder le secret actuel" autocomplete="off"></label>
+          <div class="row gap wrap">
+            <button class="btn" id="gSave">Enregistrer</button>
+            <a class="btn primary" id="gConnect" href="/auth/google">Connecter Google</a>
+            <button class="btn danger ghost" id="gLogout" hidden>Déconnecter</button>
+            <span class="status" id="gStatus"></span>
+          </div>
+          <div id="calSettings" class="sub-block"></div>
+        </div>
+
+        <div class="card set-card">
+          <h3><i data-icon="image"></i> Écran de veille — Photos</h3>
+          <p class="muted small">Choisis des photos ou des albums dans Google Photos : elles sont copiées sur le PC (dossier <code>data/photos</code>) et défilent en veille. Tu peux aussi déposer tes propres images directement dans ce dossier.</p>
+          <div class="row gap wrap">
+            <button class="btn primary" id="pickPhotos">Choisir dans Google Photos</button>
+            <button class="btn" id="previewSaver">Aperçu de la veille</button>
+            <button class="btn danger ghost" id="clearPhotos">Effacer les photos</button>
+            <span class="status" id="photoStatus"></span>
+          </div>
+          <div id="pickerBox" class="sub-block" hidden></div>
+          <div class="photo-strip" id="photoStrip"></div>
+          <div class="grid2">
+            <label>Mise en veille après
+              <select id="ssDelay"><option value="0">Jamais</option><option value="1">1 min</option><option value="2">2 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select>
+            </label>
+            <label>Changer de photo toutes les
+              <select id="ssInterval"><option value="6">6 s</option><option value="10">10 s</option><option value="12">12 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="60">1 min</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="ssClock"> Afficher l'heure, la météo et le prochain rendez-vous</label>
+          <label class="check"><input type="checkbox" id="ssNight"> Assombrir la nuit, de <input type="time" id="ssNightFrom" class="inline"> à <input type="time" id="ssNightTo" class="inline"></label>
+        </div>
+
+        <div class="card set-card">
+          <h3><i data-icon="sun"></i> Météo</h3>
+          <p class="muted small">Ville actuelle : <b id="wCity">—</b></p>
+          <div class="search"><i data-icon="search"></i><input id="wSearch" type="search" placeholder="Chercher une ville"></div>
+          <div id="wResults" class="list"></div>
+        </div>
+
+        <div class="card set-card wide">
+          <h3><i data-icon="news"></i> Sources d'actualité</h3>
+          <p class="muted small">Flux RSS ou Atom. Les articles sont aussi rangés automatiquement en IA ou Cyber selon leur contenu.</p>
+          <div id="feedList" class="feed-list"></div>
+          <div class="feed-add">
+            <input id="feedName" placeholder="Nom">
+            <input id="feedUrl" placeholder="https://exemple.fr/feed">
+            <select id="feedCat"><option value="it">IT &amp; Tech</option><option value="ia">IA</option><option value="cyber">Cyber</option></select>
+            <button class="btn" id="feedAdd"><i data-icon="plus"></i> Ajouter</button>
+          </div>
+        </div>
+
+        <div class="card set-card">
+          <h3><i data-icon="tablet"></i> Affichage &amp; tablette</h3>
+          <label>Couleur d'accent
+            <div class="swatches" id="accentSwatches"></div>
+          </label>
+          <p class="muted small">Adresse à ouvrir sur la tablette :</p>
+          <div id="lanUrls" class="lan"></div>
+          <p class="muted small">Astuce : ajoute la page à l'écran d'accueil, ou utilise une appli kiosque (Fully Kiosk Browser sur Android) pour un vrai plein écran permanent.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ÉCRAN DE VEILLE ======================= -->
+  <div class="saver" id="saver" hidden>
+    <div class="saver-img" id="saverA"></div>
+    <div class="saver-img" id="saverB"></div>
+    <div class="saver-shade"></div>
+    <div class="saver-info" id="saverInfo">
+      <div>
+        <div class="saver-time" id="saverTime"></div>
+        <div class="saver-date" id="saverDate"></div>
+      </div>
+      <div class="saver-side">
+        <div class="saver-weather" id="saverWeather"></div>
+        <div class="saver-event" id="saverEvent"></div>
+      </div>
+    </div>
+    <div class="saver-night" id="saverNight"></div>
+  </div>
+
+  <!-- Feuille modale générique -->
+  <div class="sheet-bg" id="sheetBg" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/house.js"></script>
+  <script src="/js/agenda.js"></script>
+  <script src="/js/news.js"></script>
+  <script src="/js/saver.js"></script>
+  <script src="/js/settings.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

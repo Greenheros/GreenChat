@@ -1,0 +1,16 @@
+{
+  "name": "greenhome",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Tableau de bord tablette local : domotique Home Assistant, Google Agenda, écran de veille Google Photos, actus IT / IA / Cyber",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

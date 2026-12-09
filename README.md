@@ -127,6 +127,7 @@ greenchat/
 │   ├── js/              app.js (panneau), common.js (partagé avec les overlays)
 │   ├── css/             app.css, overlay-custom.css
 │   └── overlay/         chat, alerts, highlight, planning
+├── greenhome/           Projet à part : tableau de bord tablette (domotique, agenda, photos, actus), voir greenhome/README.md
 ├── LICENSE              Licence MIT
 └── data/                Créé au premier lancement, jamais publié (voir .gitignore)
 ```
